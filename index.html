@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Aadi!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            visibility: hidden;
+            opacity: 0;
+        }
+        .active { visibility: visible; opacity: 1; }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+        .cursive { font-family: 'Dancing Script', cursive; }
+        .gradient-text {
+            background: linear-gradient(to right, #f472b6, #fb923c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .image-placeholder {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid #f472b6;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <section id="page1" class="page active">
+        <div class="glass">
+            <h1 class="text-5xl font-bold mb-4">Hey Aadi...</h1>
+            <p class="text-xl italic">Something special is waiting for you.</p>
+            <button onclick="nextPage(2)" class="mt-8 px-8 py-3 bg-pink-500 rounded-full hover:bg-pink-600 transition-all shadow-lg shadow-pink-500/50">Open My Heart 🎁</button>
+        </div>
+    </section>
+
+    <section id="page2" class="page">
+        <img src="https://via.placeholder.com/200" alt="Aadi" class="image-placeholder shadow-2xl">
+        <h2 class="text-6xl font-bold gradient-text cursive mb-4">Happy Birthday, Aadi!</h2>
+        <div class="glass max-w-lg">
+            <p class="text-lg">"Phoolon ne amrit ka jaam bheja hai,<br>Sooraj ne gagan se salaam bheja hai,<br>Mubarak ho aapko aapka janamdin,<br>Humne dil se yeh paigaam bheja hai."</p>
+        </div>
+        <button onclick="nextPage(3)" class="mt-8 text-pink-400 font-semibold underline">Keep scrolling... ✨</button>
+    </section>
+
+    <section id="page3" class="page">
+        <div class="grid grid-cols-2 gap-4 max-w-md">
+            <div class="glass h-32 flex items-center justify-center">Your Smile</div>
+            <div class="glass h-32 flex items-center justify-center">Your Soul</div>
+            <div class="glass h-32 flex items-center justify-center">Our Vibes</div>
+            <div class="glass h-32 flex items-center justify-center">Every Moment</div>
+        </div>
+        <p class="mt-6 italic text-gray-300">"Har raah aasaan ho, har raah pe khushiyaan ho,<br>Har din khoobsurat ho, aisa hi poora jeevan ho."</p>
+        <button onclick="nextPage(4)" class="mt-8 px-6 py-2 border border-pink-500 rounded-lg">And one more thing...</button>
+    </section>
+
+    <section id="page4" class="page">
+        <div class="glass">
+            <h2 class="text-4xl cursive mb-4">A Promise to You</h2>
+            <p class="leading-relaxed">In a world full of temporary things, you are my permanent feeling. <br> May this year bring you as much joy as you bring into my life.</p>
+        </div>
+        <button onclick="nextPage(5)" class="mt-10 px-10 py-4 bg-gradient-to-r from-red-500 to-pink-500 rounded-full font-bold animate-bounce">THE SURPRISE ❤️</button>
+    </section>
+
+    <section id="page5" class="page">
+        <div id="final-box" class="glass p-10 scale-0">
+            <h1 class="text-7xl font-bold text-red-500 cursive mb-6">I Love You!</h1>
+            <p class="text-2xl mb-4">My Dearest Aadi,</p>
+            <p class="text-lg text-gray-200 leading-loose max-w-2xl">
+                You aren't just a year older today; you're a year more incredible. Every heartbeat of mine whispers your name. You are my sunshine on cloudy days and my peace in this chaotic world. I promise to stand by you, laugh with you, and love you more with every passing second.
+            </p>
+            <div class="mt-8 text-3xl font-bold gradient-text">Forever & Always. ❤️</div>
+        </div>
+    </section>
+
+    <script>
+        function nextPage(num) {
+            const current = document.querySelector('.page.active');
+            const next = document.getElementById('page' + num);
+
+            gsap.to(current, { opacity: 0, y: -50, duration: 0.8, onComplete: () => {
+                current.classList.remove('active');
+                next.classList.add('active');
+                gsap.fromTo(next, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.8 });
+
+                if(num === 5) {
+                    triggerFinalAnimation();
+                }
+            }});
+        }
+
+        function triggerFinalAnimation() {
+            // Confetti Blast
+            var duration = 15 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            // Pop in the final box
+            gsap.to("#final-box", { scale: 1, duration: 1.5, ease: "elastic.out(1, 0.3)" });
+        }
+    </script>
+</body>
+</html>
